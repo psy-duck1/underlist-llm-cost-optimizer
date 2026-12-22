@@ -25,7 +25,7 @@ async function start() {
       message.className = 'error';
       message.setAttribute('role', 'alert');
       message.textContent = 'The worksheet could not load. Reload the page and try again.';
-      workbench.prepend(message);
+      workbench.insertBefore(message, workbench.firstChild);
     }
   }
 }

@@ -138,4 +138,3 @@ export function App({ initial, initialSample = false }: { initial: PageData; ini
     </div></footer>
   </>;
 }
-
