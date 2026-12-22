@@ -14,7 +14,7 @@ interface Row { key: string; draft: Draft; inferred: Field[] }
 const draftKey = 'underlist.worksheet.v1';
 const providerList = Object.entries(providers) as [Provider, string][];
 const numericFields = ['requests', 'input', 'output', 'prefix', 'batch'] as const;
-const sampleDescription = 'We run a support bot on GPT-6.3 Astra for about 82,000 chats monthly. It averages 3,200 input and 520 output tokens, with a 55% repeated prefix. A nightly job on Claude Sonnet 5.6 tags 300,000 tickets per month.';
+const sampleDescription = 'We run a support bot on GPT-6.2 Sol for about 82,000 chats monthly. It must stay frontier-quality. It averages 3,200 input and 520 output tokens, with a 55% repeated prefix. A nightly job on Claude Sonnet 5.6 tags 300,000 tickets per month.';
 
 function newRow(model = models[0].id): Row {
   return {

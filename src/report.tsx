@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { useLayoutEffect, useRef, useState, type FormEvent } from 'react';
 import { providers } from './catalog';
 import { errorText, post, type PageData, type SharedReport } from './api';
 import { leverKeys, leverLabels, money, ROUTE_SHARE, type Report } from './engine';
@@ -113,7 +113,10 @@ export function ReportView({ record, config }: { record: SharedReport; config: P
   const titleRef = useRef<HTMLHeadingElement>(null);
   const url = `${location.origin}/r/${record.id}`;
 
-  useEffect(() => { titleRef.current?.focus({ preventScroll: true }); }, []);
+  useLayoutEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    titleRef.current?.focus({ preventScroll: true });
+  }, []);
 
   async function copyLink() {
     try {

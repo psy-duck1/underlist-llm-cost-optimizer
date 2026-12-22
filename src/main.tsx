@@ -125,7 +125,6 @@ function App() {
     history.pushState(null, '', `/r/${report.id}`);
     setRecord(report);
     document.title = `Save ${money(report.report.annualSavings)}/year | Underlist`;
-    window.scrollTo(0, 0);
   }
 
   return <>

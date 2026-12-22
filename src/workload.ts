@@ -50,7 +50,7 @@ export function workloadProblem(line: Workload): { field: Field; message: string
 }
 
 export const sampleLines: Workload[] = [
-  { model: 'gpt-6.3-astra', requests: 82_000, input: 3_200, output: 520, task: 'chat', quality: 'balanced', prefix: 55, batch: 8 },
+  { model: 'gpt-6.2-sol', requests: 82_000, input: 3_200, output: 520, task: 'chat', quality: 'frontier', prefix: 55, batch: 8 },
   { model: 'claude-sonnet-5-6', requests: 300_000, input: 1_350, output: 120, task: 'extraction', quality: 'cheapest', prefix: 30, batch: 85 },
 ];
 
