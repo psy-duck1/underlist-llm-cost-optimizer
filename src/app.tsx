@@ -106,19 +106,20 @@ export function App({ initial, initialSample = false }: { initial: PageData; ini
   const [sampleOnMount, setSampleOnMount] = useState(initialSample);
   const [missing, setMissing] = useState(initial.missing);
 
+  const reportPath = record ? `/r/${record.id}` : null;
   useEffect(() => {
     function navigate() {
       if (location.pathname === '/') {
         setRecord(undefined);
         setMissing(false);
         document.title = 'Underlist | LLM cost optimizer';
-      } else {
+      } else if (location.pathname !== reportPath) {
         location.reload();
       }
     }
     window.addEventListener('popstate', navigate);
     return () => window.removeEventListener('popstate', navigate);
-  }, []);
+  }, [reportPath]);
 
   function openReport(report: SharedReport) {
     history.pushState(null, '', `/r/${report.id}`);
