@@ -41,7 +41,7 @@ jobs:
           const targets = { performance: 85, accessibility: 90, 'best-practices': 90 };
           for (const [category, target] of Object.entries(targets)) {
             const score = Math.round(report.categories[category].score * 100);
-            console.log(`${category}: ${score} (target ${target})`);
+            console.log(`::notice title=Lighthouse mobile ${category}::${score}/100 (target ${target})`);
             if (score < target) process.exitCode = 1;
           }
           JS

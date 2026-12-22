@@ -2,7 +2,17 @@
 
 Underlist estimates LLM API savings for engineers who already have a model bill. Enter monthly workloads to compare model choices, routing, cache and batch pricing, then share the report or save it by email.
 
-**Live deployment** — verification in progress.
+**Live deployment** — [Try Underlist](https://underlist-cost-optimizer.equalgrove8192.chatgpt.site/)
+
+**Demo** — [Watch the walkthrough](docs/underlist-demo.mp4)
+
+## Screenshots
+
+| Landing | Worksheet | Cost report |
+| --- | --- | --- |
+| [![Underlist landing page](docs/screenshots/landing.png)](docs/screenshots/landing.png) | [![Workload worksheet](docs/screenshots/worksheet.png)](docs/screenshots/worksheet.png) | [![Savings report](docs/screenshots/report.png)](docs/screenshots/report.png) |
+
+[Model comparison](docs/screenshots/comparison.png) · [Mobile report](docs/screenshots/mobile.png) · [Share card](docs/screenshots/share-card.png)
 
 ## Quick start
 
@@ -50,3 +60,13 @@ For GitHub verification, push to `main` and check the CI workflow. Test the depl
 5. **Keep contact rows separate.** The share handler reads only report rows. Deduplication depends on report, email, and intent, which lets a visitor request a call after saving their report.
 
 See [architecture](ARCHITECTURE.md), [pricing](PRICING_SOURCES.md), [quality tiers](MODEL_TIERS.md), and [automated checks](TESTS.md).
+
+## Verification
+
+The [GitHub Actions run](https://github.com/psy-duck1/underlist-llm-cost-optimizer/actions/runs/51128027088) passed lint, TypeScript, 19 tests, the production build, and the mobile Lighthouse thresholds of 85 Performance, 90 Accessibility, and 90 Best Practices. The public browser walkthrough also verified draft persistence, report links, copied links, private lead details, high-savings call requests, and the low-savings signup.
+
+## Submission status
+
+The public deployment supports manual estimates, D1 storage, share cards, and lead capture. OpenAI intake and email delivery are wired behind the deployment variables and are currently disabled. Provider responses and email requests are covered by mocked tests.
+
+[BUILD_LOG.md](BUILD_LOG.md) records the first build day. [CUSTOMER_CONVERSATIONS.md](CUSTOMER_CONVERSATIONS.md) contains the interview guide and slots for three real conversations.
