@@ -4,6 +4,7 @@ import { build } from 'esbuild';
 
 const client = resolve('dist/client');
 const shell = await readFile(join(client, 'index.html'), 'utf8');
+const landing = await readFile('dist/landing.html', 'utf8');
 const types = {
   '.js': 'text/javascript; charset=utf-8',
   '.css': 'text/css; charset=utf-8',
@@ -32,6 +33,7 @@ await build({
   legalComments: 'none',
   define: {
     UNDERLIST_SHELL: JSON.stringify(shell),
+    UNDERLIST_LANDING: JSON.stringify(landing),
     UNDERLIST_ASSETS: JSON.stringify(embedded),
   },
 });

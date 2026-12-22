@@ -127,14 +127,18 @@ function WorkloadRow({ row, index, canRemove, onRemove, onChange }: {
   );
 }
 
-export function Worksheet({ intake, onReport }: { intake: boolean; onReport: (report: SharedReport) => void }) {
-  const [rows, setRows] = useState(loadDraft);
+const sampleLoaded = 'Sample loaded. Review the two workloads or calculate the report.';
+
+export function Worksheet({ intake, onReport, initialSample }: {
+  intake: boolean; onReport: (report: SharedReport) => void; initialSample: boolean;
+}) {
+  const [rows, setRows] = useState(() => initialSample ? sampleLines.map(line => rowFromLine(line)) : loadDraft());
   const [mode, setMode] = useState<'manual' | 'ai'>('manual');
   const [description, setDescription] = useState('');
-  const [notice, setNotice] = useState('');
+  const [notice, setNotice] = useState(initialSample ? sampleLoaded : '');
   const [issue, setIssue] = useState('');
   const [pending, setPending] = useState<'estimate' | 'intake' | null>(null);
-  const [sample, setSample] = useState(false);
+  const [sample, setSample] = useState(initialSample);
   const formRef = useRef<HTMLFormElement>(null);
 
   useEffect(() => {
@@ -146,7 +150,7 @@ export function Worksheet({ intake, onReport }: { intake: boolean; onReport: (re
     setMode('manual');
     setSample(true);
     setIssue('');
-    setNotice('Sample loaded. Review the two workloads or calculate the report.');
+    setNotice(sampleLoaded);
     document.getElementById('calculator')?.scrollIntoView({ block: 'start' });
   }
 

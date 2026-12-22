@@ -26,7 +26,7 @@ The Worker stores the result and its inputs as an immutable report snapshot. A U
 
 ## Stack decisions
 
-React and TypeScript fit the dynamic multi-row worksheet and the two views. Vite builds the UI into assets that the Worker serves separately with cache headers. Zod lives on the server, and native fields plus shared model compatibility checks give the client immediate validation. Cloudflare D1 provides the persisted reports, leads and counters through a Worker binding. Using built-in Worker APIs keeps the server small and avoids connection pooling. The build embeds versioned client assets in a single Worker module so it can deploy through Sites or Wrangler.
+React and TypeScript fit the dynamic multi-row worksheet and the two views. A build-time React render puts the landing page in the initial HTML. A small entry script loads the interactive bundle when the worksheet enters view or the visitor asks for it. Vite builds the assets and the Worker serves them with cache headers. Zod lives on the server, and native fields plus shared model compatibility checks give the client immediate validation. Cloudflare D1 provides the persisted reports, leads and counters through a Worker binding. Using built-in Worker APIs keeps the server small and avoids connection pooling. The build embeds versioned client assets in a single Worker module so it can deploy through Sites or Wrangler.
 
 ## Limits and failure modes
 

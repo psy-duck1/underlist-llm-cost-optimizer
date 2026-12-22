@@ -10,5 +10,5 @@
     "skipLibCheck": true,
     "types": ["@cloudflare/workers-types", "node", "vite/client"]
   },
-  "include": ["src", "server", "test", "scripts/print-prompt.ts"]
+  "include": ["src", "server", "test", "scripts/print-prompt.ts", "scripts/render-landing.tsx"]
 }

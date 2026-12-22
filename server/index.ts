@@ -10,6 +10,7 @@ import { imageHeight, imageWidth, shareImage } from './og';
 import { markEmailed, readReport, reserve, saveLead, saveReport, type StoredReport } from './storage';
 
 declare const UNDERLIST_SHELL: string;
+declare const UNDERLIST_LANDING: string;
 declare const UNDERLIST_ASSETS: Record<string, { type: string; bytes: string }>;
 
 interface Env {
@@ -90,6 +91,7 @@ function page(url: URL, env: Env, record?: StoredReport, missing = false) {
   };
   const payload = JSON.stringify(data).replace(/</g, '\\u003c');
   const rendered = UNDERLIST_SHELL
+    .replace('<!--underlist-landing-->', () => record || missing ? '' : UNDERLIST_LANDING)
     .replace(/<title>.*?<\/title>/, () => `<title>${escapeHtml(title)}</title>`)
     .replace('<!--underlist-head-->', () => tags + `<link rel="canonical" href="${escapeHtml(address)}">`
       + (record || missing ? '<meta name="robots" content="noindex">' : ''))

@@ -1,15 +1,11 @@
 import { useEffect, useState, type MouseEvent } from 'react';
-import { createRoot } from 'react-dom/client';
 import { calculateReport, money } from './engine';
 import { priceChecked, models, providers } from './catalog';
 import { type PageData, type SharedReport } from './api';
 import { sampleLines } from './workload';
 import { Worksheet } from './worksheet';
 import { ReportView } from './report';
-import './styles.css';
 
-const injected = document.getElementById('underlist-data')?.textContent;
-const initial: PageData = injected ? JSON.parse(injected) : { intake: false, email: false };
 const sample = calculateReport(sampleLines);
 
 const faq = [
@@ -53,7 +49,9 @@ function Statement() {
   );
 }
 
-function Landing({ onReport }: { onReport: (report: SharedReport) => void }) {
+function Landing({ intake, onReport, initialSample }: {
+  intake: boolean; onReport: (report: SharedReport) => void; initialSample: boolean;
+}) {
   function trySample(event: MouseEvent<HTMLAnchorElement>) {
     event.preventDefault();
     window.dispatchEvent(new Event('underlist-sample'));
@@ -78,7 +76,7 @@ function Landing({ onReport }: { onReport: (report: SharedReport) => void }) {
         {Object.entries(providers).map(([id, name]) => <span className={`provider-label ${id}`} key={id}>{name}</span>)}
       </div>
     </div>
-    <Worksheet intake={initial.intake} onReport={onReport} />
+    <Worksheet intake={intake} onReport={onReport} initialSample={initialSample} />
     <section id="methodology" className="methodology section-shell">
       <div className="section-heading"><div>
         <p className="eyebrow"><span className="accent-rule" /> Methodology</p>
@@ -103,8 +101,9 @@ function Landing({ onReport }: { onReport: (report: SharedReport) => void }) {
   </main>;
 }
 
-function App() {
+export function App({ initial, initialSample = false }: { initial: PageData; initialSample?: boolean }) {
   const [record, setRecord] = useState(initial.report);
+  const [sampleOnMount, setSampleOnMount] = useState(initialSample);
   const [missing, setMissing] = useState(initial.missing);
 
   useEffect(() => {
@@ -124,6 +123,7 @@ function App() {
   function openReport(report: SharedReport) {
     history.pushState(null, '', `/r/${report.id}`);
     setRecord(report);
+    setSampleOnMount(false);
     document.title = `Save ${money(report.report.annualSavings)}/year | Underlist`;
   }
 
@@ -131,7 +131,7 @@ function App() {
     <a className="skip-link" href="#main">Skip to content</a>
     <Header report={Boolean(record || missing)} />
     {missing ? <main id="main" className="section-shell missing"><h1>Report not found<span className="accent">.</span></h1><p>Check the link or create a new estimate.</p><a className="button primary" href="/#calculator">Open calculator</a></main>
-      : record ? <ReportView key={record.id} record={record} config={initial} /> : <Landing onReport={openReport} />}
+      : record ? <ReportView key={record.id} record={record} config={initial} /> : <Landing intake={initial.intake} onReport={openReport} initialSample={sampleOnMount} />}
     <footer className="site-footer"><div className="section-shell footer-inner">
       <Brand /><p>Built for the Meterline assignment.</p>
       <a href="/#faq">Privacy &amp; FAQ</a>
@@ -139,5 +139,3 @@ function App() {
   </>;
 }
 
-const root = document.getElementById('root');
-if (root) createRoot(root).render(<App />);
