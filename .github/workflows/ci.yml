@@ -19,3 +19,34 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - run: npm run build
+
+  mobile-audit:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Audit the public calculator
+        run: |
+          npx --yes lighthouse@13.9.1 https://underlist-cost-optimizer.equalgrove8192.chatgpt.site/ \
+            --chrome-flags="--headless --no-sandbox" \
+            --only-categories=performance,accessibility,best-practices \
+            --output=json --output-path=lighthouse.json --quiet
+      - name: Check mobile score thresholds
+        run: |
+          node --input-type=commonjs - <<'JS'
+          const report = require('./lighthouse.json');
+          const targets = { performance: 85, accessibility: 90, 'best-practices': 90 };
+          for (const [category, target] of Object.entries(targets)) {
+            const score = Math.round(report.categories[category].score * 100);
+            console.log(`${category}: ${score} (target ${target})`);
+            if (score < target) process.exitCode = 1;
+          }
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lighthouse-mobile
+          path: lighthouse.json
